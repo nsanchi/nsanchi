@@ -703,7 +703,10 @@ BEGIN
 						END
 						join #OldDetails on #OldDetails.Old_Id = #ConfigModuleInterfaceCopyDetails.ModuleId
 
-						Insert into MC_Module_Interface select * from #ConfigModuleInterfaceCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Module_Interface';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Module_Interface (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigModuleInterfaceCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Scene In Room Details--
 						Update #ConfigSceneInRoomCopyDetails set #ConfigSceneInRoomCopyDetails.Room_Id=#OldDetails.New_Id from  #ConfigSceneInRoomCopyDetails 
@@ -713,7 +716,10 @@ BEGIN
 						#ConfigSceneInRoomCopyDetails.Scene_Id=#OldDetails.New_Id from  #ConfigSceneInRoomCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigSceneInRoomCopyDetails.Scene_Id
 
-						Insert into MC_Scenes_InRooms select * from #ConfigSceneInRoomCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Scenes_InRooms';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Scenes_InRooms (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigSceneInRoomCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Scene Lighting Load Details---
 
@@ -724,7 +730,10 @@ BEGIN
 						Update #ConfigSceneLightingLoadCopyDetails set #ConfigSceneLightingLoadCopyDetails.TargetId=#OldDetails.New_Id from  #ConfigSceneLightingLoadCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigSceneLightingLoadCopyDetails.TargetId
 
-						Insert into MC_Scenes_LightingLoads select * from #ConfigSceneLightingLoadCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Scenes_LightingLoads';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Scenes_LightingLoads (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigSceneLightingLoadCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Client Senes Details---
 
@@ -735,7 +744,10 @@ BEGIN
 						Update #ConfigClimateSceneSettingsCopyDetails set #ConfigClimateSceneSettingsCopyDetails.ModuleId=#OldDetails.New_Id from  #ConfigClimateSceneSettingsCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigClimateSceneSettingsCopyDetails.ModuleId
 
-						Insert into MC_ClimateScene_Settings select * from #ConfigClimateSceneSettingsCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_ClimateScene_Settings';
+						SET @tempQuery = N'INSERT INTO dbo.MC_ClimateScene_Settings (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigClimateSceneSettingsCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Module Schedule Senes Details---
 
@@ -746,7 +758,10 @@ BEGIN
 						Update #ConfigModuleScheduleEventsCopyDetails set #ConfigModuleScheduleEventsCopyDetails.SystemId=#OldDetails.New_Id from  #ConfigModuleScheduleEventsCopyDetails
 						join #OldDetails on #OldDetails.Old_Id = #ConfigModuleScheduleEventsCopyDetails.SystemId
 
-						Insert into MC_Module_ScheduleEvents select * from #ConfigModuleScheduleEventsCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Module_ScheduleEvents';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Module_ScheduleEvents (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigModuleScheduleEventsCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						--- Device Ports config changes
 						update #ConfigDevicePortsConfig set #ConfigDevicePortsConfig.Id = newid(),
@@ -760,7 +775,10 @@ BEGIN
 						Update #ConfigDevicePortsConfig set #ConfigDevicePortsConfig.SystemId=#OldDetails.New_Id from  #ConfigDevicePortsConfig
 						join #OldDetails on #OldDetails.Old_Id = #ConfigDevicePortsConfig.SystemId
 
-						Insert into MC_DevicePortsConfig select * from #ConfigDevicePortsConfig
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_DevicePortsConfig';
+						SET @tempQuery = N'INSERT INTO dbo.MC_DevicePortsConfig (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigDevicePortsConfig;';
+						EXEC sp_executesql @tempQuery;
 
 						---Program Target Details---
 						Update #ConfigProgramTargetDetails set #ConfigProgramTargetDetails.Id = NewID(), 
@@ -771,7 +789,10 @@ BEGIN
 						Update #ConfigProgramTargetDetails set #ConfigProgramTargetDetails.TargetId=#OldDetails.New_Id from  #ConfigProgramTargetDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigProgramTargetDetails.TargetId
 
-						Insert into MC_ProgramTargets select * from #ConfigProgramTargetDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_ProgramTargets';
+						SET @tempQuery = N'INSERT INTO dbo.MC_ProgramTargets (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigProgramTargetDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Shared loads---
 
@@ -788,7 +809,10 @@ BEGIN
 						Update #ConfigModuleSharedLoadCopyDetails  set #ConfigModuleSharedLoadCopyDetails.AssignmentGroupId=#OldDetails.New_Id from  #ConfigModuleSharedLoadCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigModuleSharedLoadCopyDetails.AssignmentGroupId
 
-						Insert into MC_ModuleSharedLoad select * from #ConfigModuleSharedLoadCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_ModuleSharedLoad';
+						SET @tempQuery = N'INSERT INTO dbo.MC_ModuleSharedLoad (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigModuleSharedLoadCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						-----#ConfigDINDLILoadAssignmentCopyDetails
 
@@ -802,7 +826,10 @@ BEGIN
 						Update #ConfigDINDLILoadAssignmentCopyDetails set #ConfigDINDLILoadAssignmentCopyDetails.SystemId=#OldDetails.New_Id from  #ConfigDINDLILoadAssignmentCopyDetails
 						join #OldDetails on #OldDetails.Old_Id = #ConfigDINDLILoadAssignmentCopyDetails.SystemId
 
-						Insert into [dbo].[MC_DINDLI_LoadAssignment] select * from #ConfigDINDLILoadAssignmentCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_DINDLI_LoadAssignment';
+						SET @tempQuery = N'INSERT INTO dbo.MC_DINDLI_LoadAssignment (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigDINDLILoadAssignmentCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---#ConfigModuleFeedsCopyDetails
 						Update #ConfigModuleFeedsCopyDetails set #ConfigModuleFeedsCopyDetails.Id=#OldDetails.New_Id from  #ConfigModuleFeedsCopyDetails 
@@ -814,7 +841,10 @@ BEGIN
 						Update #ConfigModuleFeedsCopyDetails  set #ConfigModuleFeedsCopyDetails.[Room_Id]=#OldDetails.New_Id from  #ConfigModuleFeedsCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigModuleFeedsCopyDetails.[Room_Id]
 
-						Insert into [dbo].[MC_Module_Feeds] select * from #ConfigModuleFeedsCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Module_Feeds';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Module_Feeds (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigModuleFeedsCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						-------MC_FixtureSerialNumber---
 
@@ -833,7 +863,10 @@ BEGIN
 						Update #ConfigFixtureSerialNumberCopyDetails set [SerialNumber] = NULL
 						END
 
-						Insert into MC_FixtureSerialNumber select * from #ConfigFixtureSerialNumberCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_FixtureSerialNumber';
+						SET @tempQuery = N'INSERT INTO dbo.MC_FixtureSerialNumber (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigFixtureSerialNumberCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Room Room Group Details---
 						Update #ConfigRoomRoomGroupCopyDetails set #ConfigRoomRoomGroupCopyDetails.Id = NewID(), 
@@ -843,14 +876,20 @@ BEGIN
 						Update #ConfigRoomRoomGroupCopyDetails set #ConfigRoomRoomGroupCopyDetails.RoomGroupId=#OldDetails.New_Id from  #ConfigRoomRoomGroupCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigRoomRoomGroupCopyDetails.RoomGroupId
 
-						Insert into MC_Room_RoomGroup select * from #ConfigRoomRoomGroupCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Room_RoomGroup';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Room_RoomGroup (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigRoomRoomGroupCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						----Shade Properties ------
 						Update #ConfigShadePropertiesCopyDetails set #ConfigShadePropertiesCopyDetails.Id = NewID(), 
 						#ConfigShadePropertiesCopyDetails.ShadeId=#OldDetails.New_Id from  #ConfigShadePropertiesCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigShadePropertiesCopyDetails.ShadeId
 
-						Insert into [dbo].[MC_Shade_Properties] select * from #ConfigShadePropertiesCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Shade_Properties';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Shade_Properties (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigShadePropertiesCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						--- Device Properties
 						Update #ConfigDevicePropertiesCopyDetails set #ConfigDevicePropertiesCopyDetails.Id = NewID(), 
@@ -860,7 +899,10 @@ BEGIN
 						Update #ConfigDevicePropertiesCopyDetails set #ConfigDevicePropertiesCopyDetails.SystemId=#OldDetails.New_Id from  #ConfigDevicePropertiesCopyDetails
 						join #OldDetails on #OldDetails.Old_Id = #ConfigDevicePropertiesCopyDetails.SystemId
 
-						Insert into [dbo].[MC_DeviceProperties] select * from #ConfigDevicePropertiesCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_DeviceProperties';
+						SET @tempQuery = N'INSERT INTO dbo.MC_DeviceProperties (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigDevicePropertiesCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						------Conditions Details ----------------
 						Update #ConfigConditionsCopyDetails set #ConfigConditionsCopyDetails.Id=#OldDetails.New_Id from  #ConfigConditionsCopyDetails 
@@ -878,14 +920,20 @@ BEGIN
 						Update #ConfigConditionsCopyDetails set #ConfigConditionsCopyDetails.ConditionGroup=#OldDetails.New_Id from  #ConfigConditionsCopyDetails
 						join #OldDetails on #OldDetails.Old_Id = #ConfigConditionsCopyDetails.ConditionGroup
 
-						insert into MC_Conditions select * from #ConfigConditionsCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Conditions';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Conditions (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigConditionsCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Variable State Details---
 						Update #ConfigVariableStateCopyDetails set #ConfigVariableStateCopyDetails.Id = NewID(), 
 						#ConfigVariableStateCopyDetails.VariableId=#OldDetails.New_Id from  #ConfigVariableStateCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigVariableStateCopyDetails.VariableId
 
-						Insert into MC_Variable_State select * from #ConfigVariableStateCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Variable_State';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Variable_State (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigVariableStateCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Condition targets Details---
 						Update #ConfigConditionTargetsCopyDetails set #ConfigConditionTargetsCopyDetails.Id = NewID(), 
@@ -895,7 +943,10 @@ BEGIN
 						Update #ConfigConditionTargetsCopyDetails set #ConfigConditionTargetsCopyDetails.TargetId=#OldDetails.New_Id from  #ConfigConditionTargetsCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigConditionTargetsCopyDetails.TargetId
 
-						Insert into MC_ConditionTargets select * from #ConfigConditionTargetsCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_ConditionTargets';
+						SET @tempQuery = N'INSERT INTO dbo.MC_ConditionTargets (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigConditionTargetsCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						---Expresion Details---
 						Update #ConfigExpressionsCopyDetails set #ConfigExpressionsCopyDetails.Id = NewID(), 
@@ -905,7 +956,10 @@ BEGIN
 						Update #ConfigExpressionsCopyDetails set #ConfigExpressionsCopyDetails.ObjectId=#OldDetails.New_Id from  #ConfigExpressionsCopyDetails 
 						join #OldDetails on #OldDetails.Old_Id = #ConfigExpressionsCopyDetails.ObjectId
 
-						Insert into MC_Expressions select * from #ConfigExpressionsCopyDetails
+						SELECT @cols = STRING_AGG(QUOTENAME(COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY ORDINAL_POSITION)
+						FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME='MC_Expressions';
+						SET @tempQuery = N'INSERT INTO dbo.MC_Expressions (' + @cols + ') SELECT ' + @cols + ' FROM #ConfigExpressionsCopyDetails;';
+						EXEC sp_executesql @tempQuery;
 
 						set @New_System_Id = (select top 1 New_Id from #OldDetails where TableType='System')
 						select '00000000-0000-0000-0000-000000000000' as OldInterfaceId, '00000000-0000-0000-0000-000000000000' as NewInterfaceId, @New_System_Id as System_Id
